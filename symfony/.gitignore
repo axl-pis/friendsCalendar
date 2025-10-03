@@ -61,5 +61,7 @@
 /vendor/
 ###< symfony/framework-bundle ###
 
-/symfony/composer.lock
-/symfony/symfony.lock
+/composer.lock
+/symfony.lock
+
+./.env
