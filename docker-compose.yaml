@@ -1,0 +1,37 @@
+services:
+
+    nginx_sf:
+        container_name: nginx_sf
+        image: nginx_sf
+        build: .docker/nginx
+        tty: true
+        depends_on:
+            - back_sf
+        volumes:
+            - ./logs/nginx_sf:/var/log/symfony/nginx
+            - ./logs/nginx:/var/log/nginx
+        ports:
+            - "8080:80"
+
+    back_sf:
+        container_name: calendar_sf
+        image: backend_sf
+        build: .docker/symfony
+        volumes:
+            - ./symfony:/var/www/html
+
+  # psql -d calendar_symfony -U userCalendar
+    postgre:
+        container_name: db_postgres_sf
+        image: postgres:18.0-alpine3.22
+        environment:
+            POSTGRES_DB: calendar_symfony
+            POSTGRES_USER: userCalendar
+            POSTGRES_PASSWORD: pwd
+        ports:
+            - "5432:5432"
+        volumes:
+            - postgres_data:/var/lib/postgresql
+
+volumes:
+    postgres_data:
