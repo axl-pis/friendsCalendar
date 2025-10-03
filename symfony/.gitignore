@@ -64,4 +64,4 @@
 /composer.lock
 /symfony.lock
 
-./.env
+/.env*
